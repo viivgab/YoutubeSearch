@@ -9,11 +9,12 @@ youtube = build('youtube', 'v3', developerKey=API_KEY)
 @app.route('/', methods=['GET', 'POST'])
 def index():
   link_recebido = request.form.get('canal_url')
+  lista_de_videos = []
+
   if request.method == 'POST':
     #Look up for channel link/handle
     search_response = youtube.search().list(
       q=link_recebido,
-      lista_de_videos = []
       type='channel',
       part='id',
       maxResults=1
@@ -34,8 +35,7 @@ def index():
       lista_de_videos.append({
         'titulo': item['snippet']['title'],
         'url': f"https://www.youtube.com/watch?v={item['snippet']['resourceId']['videoId']}"
-      })
-
+      }) 
   return render_template('index.html', videos=lista_de_videos)
 
 if __name__ == '__main__':
